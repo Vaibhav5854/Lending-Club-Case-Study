@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "b1a5c7c06011b1c2aea7",
+  "position": {
+    "x": 24,
+    "y": 218,
+    "z": 4000,
+    "height": 300,
+    "width": 620,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "RedFlagImpact.rule",
+              "nativeQueryRef": "rule",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "Loss Avoided"
+                }
+              },
+              "queryRef": "RedFlagImpact.Loss Avoided",
+              "nativeQueryRef": "Loss Avoided"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "Interest Given Up"
+                }
+              },
+              "queryRef": "RedFlagImpact.Interest Given Up",
+              "nativeQueryRef": "Interest Given Up"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RedFlagImpact"
+                  }
+                },
+                "Property": "rule"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'If we rejected loans by red flags: loss avoided vs interest given up'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

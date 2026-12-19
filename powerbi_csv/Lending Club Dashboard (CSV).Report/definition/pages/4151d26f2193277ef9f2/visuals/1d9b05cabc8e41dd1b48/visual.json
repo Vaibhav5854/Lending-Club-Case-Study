@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "1d9b05cabc8e41dd1b48",
+  "position": {
+    "x": 24,
+    "y": 534,
+    "z": 6000,
+    "width": 620,
+    "height": 170,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "RedFlagImpact.rule",
+              "nativeQueryRef": "rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "loans_rejected"
+                }
+              },
+              "queryRef": "RedFlagImpact.loans_rejected",
+              "nativeQueryRef": "loans_rejected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "Loss Avoided"
+                }
+              },
+              "queryRef": "RedFlagImpact.Loss Avoided",
+              "nativeQueryRef": "Loss Avoided"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "Interest Given Up"
+                }
+              },
+              "queryRef": "RedFlagImpact.Interest Given Up",
+              "nativeQueryRef": "Interest Given Up"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RedFlagImpact"
+                    }
+                  },
+                  "Property": "Net Impact"
+                }
+              },
+              "queryRef": "RedFlagImpact.Net Impact",
+              "nativeQueryRef": "Net Impact"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RedFlagImpact"
+                  }
+                },
+                "Property": "rule"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rejection rules compared'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

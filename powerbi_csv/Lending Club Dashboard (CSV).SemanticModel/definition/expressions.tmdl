@@ -1,0 +1,5 @@
+expression CsvPath = "C:\lending club\loans_clean.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3bf7c0ef-65b2-5b31-9508-f7c2f1e418ab
+
+	annotation PBI_ResultType = Text
+

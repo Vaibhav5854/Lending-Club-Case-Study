@@ -1,0 +1,10 @@
+expression MySQLServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f3fbc17-c2bf-597d-8149-4229e2376715
+
+	annotation PBI_ResultType = Text
+
+expression MySQLDatabase = "lending_club" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ba0dcf16-fffd-5f1f-939d-1f4b577308c4
+
+	annotation PBI_ResultType = Text
+

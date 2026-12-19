@@ -1,0 +1,121 @@
+table RedFlagImpact
+	lineageTag: 3d7e767f-ed28-5566-a3c5-1849fdca0c06
+
+	measure 'Loss Avoided' = SUM ( RedFlagImpact[loss_avoided] )
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: 4ee35eb8-822b-540e-9e69-a8da986c39ea
+
+	measure 'Interest Given Up' = SUM ( RedFlagImpact[interest_given_up] )
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: 06d31659-ca87-5b59-b9ed-c9a34f7fb589
+
+	measure 'Net Impact' = SUM ( RedFlagImpact[net_impact] )
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: 5869abf8-dc5b-5f40-bf71-b6918c2888d1
+
+	column reject_if_flags_at_least
+		dataType: int64
+		formatString: 0
+		lineageTag: ab866a8a-3dfa-5de7-94c1-c7bfd88088a4
+		summarizeBy: none
+		sourceColumn: reject_if_flags_at_least
+
+		annotation SummarizationSetBy = Automatic
+
+	column loans_rejected
+		dataType: int64
+		formatString: 0
+		lineageTag: ed1580e3-2c7d-57a3-ae81-e45a3028ab58
+		summarizeBy: sum
+		sourceColumn: loans_rejected
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaults_caught
+		dataType: int64
+		formatString: 0
+		lineageTag: 32085c01-b731-51ff-9c6a-09ed88da9312
+		summarizeBy: sum
+		sourceColumn: defaults_caught
+
+		annotation SummarizationSetBy = Automatic
+
+	column good_loans_lost
+		dataType: int64
+		formatString: 0
+		lineageTag: bd741d20-c57c-5444-ae35-8c2ed59ba43f
+		summarizeBy: sum
+		sourceColumn: good_loans_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column loss_avoided
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ff0d50d3-651c-55bd-a5a9-8ce5ca3d3577
+		summarizeBy: sum
+		sourceColumn: loss_avoided
+
+		annotation SummarizationSetBy = Automatic
+
+	column interest_given_up
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0ec69a36-b8d8-5fd5-b98e-0b33444f0f5f
+		summarizeBy: sum
+		sourceColumn: interest_given_up
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_impact
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4bbee957-777d-5e4e-82c2-5003a63ee1fc
+		summarizeBy: sum
+		sourceColumn: net_impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule
+		dataType: string
+		lineageTag: 2c32613a-8709-510b-abc9-d9350960a73e
+		summarizeBy: none
+		sourceColumn: rule
+		sortByColumn: reject_if_flags_at_least
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RedFlagImpact = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(CsvPath), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Pre = Table.TransformColumnTypes(Promoted, {{"term", Int64.Type}, {"red_flags", Int64.Type}, {"is_default", Int64.Type}, {"loss_amount", type number}, {"interest_earned", type number}}, "en-US"),
+				    LoanData = Table.AddColumn(Table.AddColumn(Table.AddColumn(Pre,
+				        "term_label", each Text.From([term]) & " months", type text),
+				        "net_contribution", each [interest_earned] - [loss_amount], type number),
+				        "red_flag_group", each if [red_flags] >= 3 then "3+" else Text.From([red_flags]), type text),
+				    ImpactView = null,
+				    Computed = Table.FromRecords(List.Transform({1, 2, 3, 4}, (k) =>
+				        let
+				            R = Table.SelectRows(LoanData, each [red_flags] >= k),
+				            Defaults = List.Sum(R[is_default])
+				        in
+				            [reject_if_flags_at_least = k, loans_rejected = Table.RowCount(R), defaults_caught = Defaults,
+				             good_loans_lost = Table.RowCount(R) - Defaults, loss_avoided = List.Sum(R[loss_amount]),
+				             interest_given_up = List.Sum(R[interest_earned]),
+				             net_impact = List.Sum(R[loss_amount]) - List.Sum(R[interest_earned])])),
+				    Impact = if ImpactView <> null then ImpactView else Computed,
+				    Typed = Table.TransformColumnTypes(Impact, {{"reject_if_flags_at_least", Int64.Type}, {"loans_rejected", Int64.Type}, {"defaults_caught", Int64.Type}, {"good_loans_lost", Int64.Type}, {"loss_avoided", type number}, {"interest_given_up", type number}, {"net_impact", type number}}),
+				    Label = Table.AddColumn(Typed, "rule", each "Reject " & Text.From([reject_if_flags_at_least]) & "+ flags", type text)
+				in
+				    Label
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

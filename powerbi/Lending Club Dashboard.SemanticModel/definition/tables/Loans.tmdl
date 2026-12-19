@@ -1,0 +1,440 @@
+table Loans
+	lineageTag: 7a4dce83-3576-500d-8589-1277c7248332
+
+	measure 'Total Loans' = COUNTROWS ( Loans )
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: c6f360c3-67ec-58cb-ab54-716050ba919b
+
+	measure 'Funded Amount' = SUM ( Loans[funded_amnt] )
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: a230b33a-1b31-5a10-8237-d71a6c1590f7
+
+	measure 'Defaulted Loans' = SUM ( Loans[is_default] )
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: e6e18b63-d4b9-5281-b857-52798a40ec9a
+
+	measure 'Default Rate' = DIVIDE ( [Defaulted Loans], [Total Loans] )
+		formatString: 0.0%
+		displayFolder: Measures
+		lineageTag: 0de11c58-4c8d-5428-a0b1-ba841bb7ae2d
+
+	measure 'Principal Lost' = SUM ( Loans[loss_amount] )
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: a0f57d88-19cb-5cf0-b46a-d11e64a4cd49
+
+	measure 'Loss Rate' = DIVIDE ( [Principal Lost], [Funded Amount] )
+		formatString: 0.0%
+		displayFolder: Measures
+		lineageTag: ace52803-5bb8-5a7d-91f9-d5d040ee9173
+
+	measure 'Interest Earned' = SUM ( Loans[interest_earned] )
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: 4f4ea22f-3b48-5848-8013-d71d215293b3
+
+	measure 'Net Contribution' = [Interest Earned] - [Principal Lost]
+		formatString: \$#,0.0,,"M"
+		displayFolder: Measures
+		lineageTag: cddcd9d7-fc50-5d0f-90ee-3f5a60466ba4
+
+	measure 'Net per 100 Lent' = DIVIDE ( [Net Contribution], [Funded Amount] ) * 100
+		formatString: \$#,0.00
+		displayFolder: Measures
+		lineageTag: 0a1f5799-81af-5b05-b203-2bf490eb7234
+
+	measure 'Avg Interest Rate' = DIVIDE ( AVERAGE ( Loans[int_rate] ), 100 )
+		formatString: 0.0%
+		displayFolder: Measures
+		lineageTag: 3dfd3453-6556-534a-aa0c-be780f81f9d8
+
+	measure 'Overall Default Rate' = CALCULATE ( [Default Rate], ALL ( Loans ) )
+		formatString: 0.0%
+		displayFolder: Measures
+		lineageTag: 4ba78490-5209-5400-b9ce-9db8abb4f0d2
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: e10de63c-b25e-5ad0-bbf4-94e5c845d48d
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_d
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5dac27b-bb52-5a63-a042-0222d1007fe6
+		summarizeBy: none
+		sourceColumn: issue_d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column issue_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7dcb19bf-c177-5a72-a1e8-25c4c406e6f8
+		summarizeBy: none
+		sourceColumn: issue_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_month
+		dataType: int64
+		formatString: 0
+		lineageTag: d5d00460-a93b-5124-a2b2-0a718bdad72f
+		summarizeBy: none
+		sourceColumn: issue_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_amnt
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bf6cd4f8-909a-58a0-83f2-1bf0e4d6bc25
+		summarizeBy: sum
+		sourceColumn: loan_amnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column funded_amnt
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7730996e-5e22-5bfa-bfbb-0ab809188ecf
+		summarizeBy: sum
+		sourceColumn: funded_amnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column term
+		dataType: int64
+		formatString: 0
+		lineageTag: 40a026c0-f4ce-5a8c-afb9-d44bc819875d
+		summarizeBy: none
+		sourceColumn: term
+
+		annotation SummarizationSetBy = Automatic
+
+	column term_label
+		dataType: string
+		lineageTag: f6d8c2fe-85e2-5212-aaef-cff990d950bb
+		summarizeBy: none
+		sourceColumn: term_label
+		sortByColumn: term
+
+		annotation SummarizationSetBy = Automatic
+
+	column int_rate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d3a2fdf-ca22-53d0-b0ef-e440736caee3
+		summarizeBy: none
+		sourceColumn: int_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column installment
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4c13a4f9-9c6f-5720-855e-e14f984f2e97
+		summarizeBy: sum
+		sourceColumn: installment
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: string
+		lineageTag: 809ca480-eeb1-5650-bff4-8d071cb6d754
+		summarizeBy: none
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_grade
+		dataType: string
+		lineageTag: 44146679-3673-5c99-80d8-f8ee8a85cecd
+		summarizeBy: none
+		sourceColumn: sub_grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column emp_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a44e68f-deaa-578d-8ec7-2e41f52370e4
+		summarizeBy: none
+		sourceColumn: emp_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_ownership
+		dataType: string
+		lineageTag: 9a73696c-6953-574b-a6a1-0152a7527862
+		summarizeBy: none
+		sourceColumn: home_ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_inc
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 13ae21d4-1f29-5eb6-a0c8-5df8d3f76cb3
+		summarizeBy: sum
+		sourceColumn: annual_inc
+
+		annotation SummarizationSetBy = Automatic
+
+	column verification_status
+		dataType: string
+		lineageTag: 8ee41666-7f67-5369-ac46-31ad2902e4b4
+		summarizeBy: none
+		sourceColumn: verification_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purpose
+		dataType: string
+		lineageTag: 18f6329a-3b8b-5de0-8c5e-b5f6949f87b8
+		summarizeBy: none
+		sourceColumn: purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column addr_state
+		dataType: string
+		lineageTag: 02c066f2-1903-54eb-af24-f6e62041d96c
+		summarizeBy: none
+		sourceColumn: addr_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column dti
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3261f7fd-6d5c-5567-a883-842c5a87991b
+		summarizeBy: none
+		sourceColumn: dti
+
+		annotation SummarizationSetBy = Automatic
+
+	column inq_last_6mths
+		dataType: int64
+		formatString: 0
+		lineageTag: a1492a0c-0dfb-5e7c-9998-4b763ee1501c
+		summarizeBy: none
+		sourceColumn: inq_last_6mths
+
+		annotation SummarizationSetBy = Automatic
+
+	column revol_util
+		dataType: double
+		formatString: #,0.00
+		lineageTag: deacb0b5-8644-5c65-b296-55c18e238162
+		summarizeBy: none
+		sourceColumn: revol_util
+
+		annotation SummarizationSetBy = Automatic
+
+	column pub_rec_bankruptcies
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c83ae8b-a7bc-586a-9012-8f60c20f48d2
+		summarizeBy: none
+		sourceColumn: pub_rec_bankruptcies
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_status
+		dataType: string
+		lineageTag: b69ba111-a755-5e3f-a9fb-97368c3909da
+		summarizeBy: none
+		sourceColumn: loan_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_default
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d2e722f-2511-5efa-97f8-27fc4588e53f
+		summarizeBy: sum
+		sourceColumn: is_default
+
+		annotation SummarizationSetBy = Automatic
+
+	column loss_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 83225bb2-cd61-5722-9763-36b789977295
+		summarizeBy: sum
+		sourceColumn: loss_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column interest_earned
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e767a239-57f6-55bf-91e9-5f7074e74e09
+		summarizeBy: sum
+		sourceColumn: interest_earned
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_contribution
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9dd700af-cd39-54a6-8371-793cf51cf84a
+		summarizeBy: sum
+		sourceColumn: net_contribution
+
+		annotation SummarizationSetBy = Automatic
+
+	column red_flags
+		dataType: int64
+		formatString: 0
+		lineageTag: 66bb8ad4-530e-5872-a838-04346476a9c7
+		summarizeBy: none
+		sourceColumn: red_flags
+
+		annotation SummarizationSetBy = Automatic
+
+	column red_flag_group
+		dataType: string
+		lineageTag: a4a16706-2303-5b71-8ee8-b760544de9b4
+		summarizeBy: none
+		sourceColumn: red_flag_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_amnt_band
+		dataType: string
+		lineageTag: 868b09e2-d88c-5242-a338-d00ac4bd7a9b
+		summarizeBy: none
+		sourceColumn: loan_amnt_band
+		sortByColumn: loan_amnt_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_band
+		dataType: string
+		lineageTag: 275ec0d8-e586-5a06-8f3f-5f361e3584ac
+		summarizeBy: none
+		sourceColumn: income_band
+		sortByColumn: income_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column int_rate_band
+		dataType: string
+		lineageTag: 94135367-0bc3-5a50-bb01-739bbf502356
+		summarizeBy: none
+		sourceColumn: int_rate_band
+		sortByColumn: int_rate_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column dti_band
+		dataType: string
+		lineageTag: 45e492d4-bf80-556b-b168-183abfb9a96f
+		summarizeBy: none
+		sourceColumn: dti_band
+		sortByColumn: dti_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column emp_length_band
+		dataType: string
+		lineageTag: ef81d1ff-c430-5b29-a155-d041d8d26b9a
+		summarizeBy: none
+		sourceColumn: emp_length_band
+		sortByColumn: emp_length_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_amnt_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2c5d83e-d5b3-5c31-97d1-f7a4f2147f12
+		summarizeBy: none
+		sourceColumn: loan_amnt_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 61122390-13f9-56ea-be65-e78f66692b9a
+		summarizeBy: none
+		sourceColumn: income_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column int_rate_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1ca8d800-8e85-5c93-97af-6223f9143a37
+		summarizeBy: none
+		sourceColumn: int_rate_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column dti_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 68b01863-7c17-503c-adc7-720432ab449a
+		summarizeBy: none
+		sourceColumn: dti_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column emp_length_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 12202b92-3735-5dfb-9e30-8d0be6a654e4
+		summarizeBy: none
+		sourceColumn: emp_length_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Loans = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(MySQLServer, MySQLDatabase, [ReturnSingleDatabase=true]),
+				    FindTable = (n as text) =>
+				        let
+				            Matches = Table.SelectRows(Source, each Text.Lower(Text.From(Record.FieldOrDefault(_, "Item", Record.FieldOrDefault(_, "Name", "")))) = n)
+				        in
+				            if Table.RowCount(Matches) > 0 then Matches{0}[Data] else null,
+				    ViewData = FindTable("vw_loans"),
+				    BaseData = FindTable("loans"),
+				    FromBase = if BaseData = null
+				        then error Error.Record("Missing data", "Neither vw_loans nor loans was found in MySQL database " & MySQLDatabase & ". Run sql\01_create_database.sql first.")
+				        else Table.AddColumn(Table.AddColumn(Table.AddColumn(BaseData,
+				            "term_label", each Text.From([term]) & " months", type text),
+				            "net_contribution", each [interest_earned] - [loss_amount], type number),
+				            "red_flag_group", each if [red_flags] >= 3 then "3+" else Text.From([red_flags]), type text),
+				    LoanData = if ViewData <> null then ViewData else FromBase,
+				    Typed = Table.TransformColumnTypes(LoanData, {{"id", Int64.Type}, {"issue_d", type date}, {"issue_year", Int64.Type}, {"issue_month", Int64.Type}, {"loan_amnt", type number}, {"funded_amnt", type number}, {"term", Int64.Type}, {"term_label", type text}, {"int_rate", type number}, {"installment", type number}, {"grade", type text}, {"sub_grade", type text}, {"emp_length", Int64.Type}, {"home_ownership", type text}, {"annual_inc", type number}, {"verification_status", type text}, {"purpose", type text}, {"addr_state", type text}, {"dti", type number}, {"inq_last_6mths", Int64.Type}, {"revol_util", type number}, {"pub_rec_bankruptcies", Int64.Type}, {"loan_status", type text}, {"is_default", Int64.Type}, {"loss_amount", type number}, {"interest_earned", type number}, {"net_contribution", type number}, {"red_flags", Int64.Type}, {"red_flag_group", type text}, {"loan_amnt_band", type text}, {"income_band", type text}, {"int_rate_band", type text}, {"dti_band", type text}, {"emp_length_band", type text}}),
+				    Order0 = Table.AddColumn(Typed, "loan_amnt_band_order", each List.PositionOf({"0-5k", "5-10k", "10-15k", "15-20k", "20-25k", "25k+"}, [loan_amnt_band]) + 1, Int64.Type),
+				    Order1 = Table.AddColumn(Order0, "income_band_order", each List.PositionOf({"0-20k", "20-40k", "40-60k", "60-80k", "80-100k", "100k+"}, [income_band]) + 1, Int64.Type),
+				    Order2 = Table.AddColumn(Order1, "int_rate_band_order", each List.PositionOf({"<10%", "10-12.5%", "12.5-15%", "15-17.5%", "17.5%+"}, [int_rate_band]) + 1, Int64.Type),
+				    Order3 = Table.AddColumn(Order2, "dti_band_order", each List.PositionOf({"0-5", "5-10", "10-15", "15-20", "20+"}, [dti_band]) + 1, Int64.Type),
+				    Order4 = Table.AddColumn(Order3, "emp_length_band_order", each List.PositionOf({"<2 yrs", "2-4 yrs", "5-9 yrs", "10+ yrs"}, [emp_length_band]) + 1, Int64.Type)
+				in
+				    Order4
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
